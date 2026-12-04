@@ -50,7 +50,9 @@ export default function WorldApp(){
   const actualMinutes=Number(clock.time.slice(0,2))*60+Number(clock.time.slice(3,5));
   const shownMinutes=debugMinutes??actualMinutes;
   const shownTime=`${String(Math.floor(shownMinutes/60)).padStart(2,'0')}:${String(shownMinutes%60).padStart(2,'0')}`;
-  const shownWorldTime=localWorldTime(localDateAtMinutes(shownMinutes));
+  /* 字色按秒判定，与天空越过平衡点的时刻一致；只按分钟取会让字色最多晚 25 秒，
+     那 25 秒里旧字色压在新天空上，对比度掉到约 3.9。调试面板仍按分钟。 */
+  const shownWorldTime=debugMinutes===null?localWorldTime():localWorldTime(localDateAtMinutes(debugMinutes));
   const sceneVisible=phase==='world'||phase==='focused'||phase==='leaving';
   const entering=phase==='entering';
   const selected=route.place?PLACE_MAP[route.place]:undefined;
@@ -134,7 +136,11 @@ export default function WorldApp(){
      直接打开 #post/… 时，引擎创建完成后也会落到暂停态。 */
   useEffect(()=>{engine.current?.setPaused(!!route.post);},[route.post,ready]);
   function enter(event?: { detail?: number } | MouseEvent){keyboardEntry.current=(event as CustomEvent | undefined)?.detail===0;if(fallback||skipEarth){visit(null);return;}engine.current?.enter();}
-  const chromeStyle: CustomCSS={'--world-scene-text':shownWorldTime.ink};
+  /* 静态预览图固定是白天：字色必须固定用深色，不能跟本地时间走，否则夜间浅字
+     压在亮图上只剩约 2:1。--world-sky 让夜间首帧的底色与天空一致，不闪浅底。 */
+  const chromeStyle: CustomCSS=fallback
+    ?{'--world-scene-text':'#081f23','--world-hint-text':'#081f23','--world-sky':shownWorldTime.sky}
+    :{'--world-scene-text':shownWorldTime.ink,'--world-hint-text':shownWorldTime.hintInk,'--world-sky':shownWorldTime.sky};
   return <main ref={root} className={`world-app ${sceneVisible?'is-world':'is-landing'} ${selected?'has-place':''} ${route.post?'has-article':''} ${inspection?'is-inspecting':''} ${timeDebugEnabled?'has-time-debug':''}`} data-phase={phase} data-entry-preview={entryPreview||undefined} data-time-phase={shownWorldTime.phase} style={chromeStyle}>
     {fallback&&sceneVisible&&<img className="world-fallback" src={`${import.meta.env.BASE_URL}world/harbor-preview.webp`} alt={`卡通${settings.islandName}概念预览：书店、工坊、车站与天文台沿海岸展开`}/>}
     <canvas ref={canvas} className="world-canvas" aria-label={`${settings.islandName}三维场景，可使用地点目录探索`} aria-hidden={route.post?'true':undefined} inert={!!route.post} style={{visibility:fallback?'hidden':'visible'}}/>
