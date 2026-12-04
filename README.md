@@ -1,10 +1,10 @@
-<h3 align="center">
-  <img src="docs/logo.svg" width="96" height="96" alt="小礼工坊" /><br />
-  小礼工坊 — 3D 像素岛个人博客<br />
-  <a href="https://blog.xiaoli.team"><small>https://blog.xiaoli.team</small></a>
-</h3>
+<p align="center"><img src="docs/logo.svg" width="88" height="88" alt="小礼工坊" /></p>
 
-<p align="center"><em>一座建设在方块地球上的 3D 像素岛：从星空启动页一镜到底落入岛屿全景，<br />点击建筑即可浏览文章摘要，推门进入纸页阅读室。</em></p>
+<h3 align="center">小礼工坊 · 3D 像素岛个人博客</h3>
+
+<p align="center"><a href="https://blog.xiaoli.team">blog.xiaoli.team</a></p>
+
+<p align="center"><small>一座建设在方块地球上的 3D 像素岛：从星空启动页一镜到底落入岛屿全景，<br />点击建筑即可浏览文章摘要，推门进入纸页阅读室。</small></p>
 
 ---
 
