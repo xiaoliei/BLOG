@@ -1,12 +1,12 @@
-# 像素域格子世界
+# 像素岛格子世界
 
-像素域以已有 3D 场景为迁移基准：五栋建筑、道路主干、海岸、铁路西向延伸及码头保持原有空间关系。概念图用于补充细节，不替代实际场景布局。世界是格子数据和模型实例；Three.js 场景只是它的渲染结果。
+像素岛以已有 3D 场景为迁移基准：五栋建筑、道路主干、海岸、铁路西向延伸及码头保持原有空间关系。概念图用于补充细节，不替代实际场景布局。世界是格子数据和模型实例；Three.js 场景只是它的渲染结果。
 
 ## 开发与发布
 
 ```sh
 npm run world:generate  # 生成世界，验证后写入存档及派生网格
-npm run world:validate  # 只读验证已保存的世界和像素域空间规则
+npm run world:validate  # 只读验证已保存的世界和像素岛空间规则
 npm run test:world      # 模型、空间、存档、遮挡和旧有路由测试
 npm run build          # 打包已保存的地图；不会重新生成或部署
 ```
@@ -76,7 +76,7 @@ const restored = parseWorld(serializeWorld(world));
 
 简单模型可用 `registerBoxModel(id, boxes, options)`，每个盒子包含局部 `min`、`max` 和可选颜色；不是把模型限制成一个大立方体。
 
-复杂模型可用 `registerMeshModel(id, {positions, collisionBoxes, support})`。`positions` 是非索引三角形顶点数组；模型外观支持任意三角形，空间占用保守涵盖视觉范围与碰撞代理。相同模型和状态使用 InstancedMesh；拾取命中真实三角形。任意模型默认不提供不可靠的遮挡剔除。
+复杂模型可用 `registerMeshModel(id, {positions, collisionBoxes, support})`。`positions` 是非索引三角形顶点数组；模型外观支持任意三角形，空间占用保守涵盖视觉范围与碰撞代理。相同模型和状态使用 InstancedMesh；拾取命中实际三角形。任意模型默认不提供不可靠的遮挡剔除。
 
 模型注册必须同时能被生成器和客户端导入，不能只在生成脚本中注册。模型定义变化时更新 `REGISTRY_VERSION` 并重新生成；网格算法变化时更新 `MESH_VERSION`。存档不携带脚本或任意远程资源路径。
 

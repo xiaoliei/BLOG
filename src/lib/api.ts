@@ -135,7 +135,7 @@ export function resolveDataSource(): DataSource {
 export type { StaticPost };
 
 /* 静态回退的摘要行：内置快照只有摘要字段，既没有数据库行 id，
- *  也没有正文，因此刻意不带 id/moduleId/slug/views 这些只对真实文章成立的字段。
+ *  也没有正文，因此刻意不带 id/moduleId/slug/views 这些只对实际文章成立的字段。
  *  key 用「栏目/日期/标题」派生（内置快照里这三项组合唯一），
  *  不能用数组下标——同一篇文章在不同 moduleId 筛选下会拿到不同下标，
  *  React key 就会在筛选切换时错位。 */

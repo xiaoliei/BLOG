@@ -228,7 +228,7 @@ export const MODULES: StaticModuleDef[] = [
 		blurb: "大陆最东端的灯塔，也是我的自我介绍与联系方式。",
 		posts: [
 			{
-				title: "你好，我是这座大陆的建造者",
+				title: "你好，我是这座大陆的建设者",
 				date: "2026-01-01",
 				tags: ["关于"],
 				readTime: 5,

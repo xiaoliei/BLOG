@@ -34,7 +34,7 @@ export function computePlacePose(place: PlaceSpec, aspect: number): Pose {
   };
 }
 
-// 入场/离场飞行中，目标点随星球自转移动：保持同一球面视角方向与距离追踪真实岛屿，
+// 入场/离场飞行中，目标点随星球自转移动：保持同一球面视角方向与距离追踪实际岛屿，
 // 而不是把镜头对准空气中的一点。
 export function trackedFlightTargets(entryWorld: EntryWorldHandle | null, entryDestination: THREE.Vector3, entryTarget: THREE.Vector3): { movingTarget: THREE.Vector3; movingDestination: THREE.Vector3 } {
   const movingTarget = entryWorld ? entryWorld.worldPoint(entryTarget) : entryTarget;
